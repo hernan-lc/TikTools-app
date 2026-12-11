@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { eventComparison, fullScope, scopeForPaths, selectScope } from '../../../scripts/ci-scope.mjs';
 
 test('documentation changes do not compile native applications', () => {
-  assert.ok(Object.values(scopeForPaths(['docs/content/es/user/live/feed.md', 'docs/package.json', 'README.md'])).every((value) => value === false));
+  assert.ok(Object.values(scopeForPaths(['docs/content/es/user/live/feed.md', 'docs/package.json', 'README.md', 'AGENTS.md'])).every((value) => value === false));
 });
 test('real Vue, demo and browser tests keep the frontend gate', () => {
   for (const path of ['src/web/app/main.ts', 'src/web/demo/main.ts', 'docs/examples/ButtonsExample.vue', 'tests/site/demo.spec.ts', 'vitest.config.ts', 'vite.demo.config.ts']) {

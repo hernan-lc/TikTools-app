@@ -12,7 +12,7 @@ export function scopeForPaths(paths) {
   for (const path of paths) {
     if (typeof path !== 'string' || !path || path.includes('..') || path.includes('\\')) return fullScope();
     if (path.startsWith('docs/examples/')) { scope.frontend = true; continue; }
-    if (path.startsWith('docs/') || /^(README|CONTRIBUTING|CHANGELOG|LICENSE)(\.[^/]*)?$/.test(path)) continue;
+    if (path.startsWith('docs/') || /^(README|CONTRIBUTING|CHANGELOG|LICENSE|AGENTS)(\.[^/]*)?$/.test(path)) continue;
     if (path === '.github/workflows/site.yml') continue; // Explicit manual site gate.
     if (/^(src\/web\/|src\/widgets\/|src\/shared\/|src\/plugin-ui\/|tests\/(site|e2e)\/)/.test(path)
         || /^(vite(?:\.[\w-]+)?\.config\.ts|vitest(?:\.[\w-]+)?\.config\.ts|playwright(?:\.[\w-]+)?\.config\.ts|tsconfig(?:\.[\w-]+)?\.json|eslint\.config\.[cm]?js)$/.test(path)) {
